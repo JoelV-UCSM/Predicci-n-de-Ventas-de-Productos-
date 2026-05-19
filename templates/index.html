@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Ventas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h1 class="text-center mb-4">Predicción de Ventas</h1>
+
+        <form action="/predecir" method="POST">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Peso del Producto</label>
+                    <input type="number" step="0.01" min="0" name="Item_Weight" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Visibilidad</label>
+                    <input type="number" step="0.0001" min="0" name="Item_Visibility" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Precio</label>
+                    <input type="number" step="0.01" min="0" name="Item_MRP" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Año de Tienda</label>
+                    <input type="number" min="1900" max="2100" name="Outlet_Establishment_Year" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Contenido de Grasa</label>
+                    <select name="Item_Fat_Content" class="form-control" required>
+                        {% for value, label in categorias_fat %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Tipo de Producto</label>
+                    <select name="Item_Type" class="form-control" required>
+                        {% for value, label in categorias_tipo %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Tamaño de Tienda</label>
+                    <select name="Outlet_Size" class="form-control" required>
+                        {% for value, label in categorias_outlet_size %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Ubicación de Tienda</label>
+                    <select name="Outlet_Location_Type" class="form-control" required>
+                        {% for value, label in categorias_outlet_location %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Tipo de Tienda</label>
+                    <select name="Outlet_Type" class="form-control" required>
+                        {% for value, label in categorias_outlet_type %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary w-100">Predecir Ventas</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
